@@ -1,103 +1,58 @@
 import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <>
+      <div className="flex gap-8 flex-col md:flex-row items-center justify-center p-3">
+        <div className="mx-auto block w-full max-w-[310px] max-h-[500px] flex-shrink-0 mb-5">
+          <Image
+            src="/poster.webp"
+            alt="rick and morty poster"
+            width={310}
+            height={500}
+            layout="responsive"
+            objectFit="cover"
+            loading="eager"
+            quality={45}
+            priority
+            sizes="(max-width: 750px) calc(50vw - 1rem),
+            (max-width: 920px) 920px,
+            100vw"
+          />
+        </div>
+        <div>
+          <h1 className="text-4xl mb-2 font-bold">
+            Rick and Morty <span className="font-normal opacity-60">(2013)</span>
+          </h1>
+          <p className="text-xs opacity-60 font-bold mb-10 leading-6">
+            <span className="mr-2 uppercase border-2 opacity-80 rounded-sm px-2 py-px text-xs">tv-ma</span> Animation, Comedy, Sci-Fi & Fantasy, Action & Adventure • 22m
+          </p>
+          <p className="font-semibold text-xl mb-3">Overview</p>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
+          <p className=" font-serif text-white text-base opacity-80 mb-10 lg:(text-lg )">
+            Rick is a mentally-unbalanced but scientifically-gifted old man who has recently reconnected with his family. He spends most of his time involving his young grandson
+            Morty in dangerous, outlandish adventures throughout space and alternate universes. Compounded with Morty &apos;s already unstable family life, these events cause Morty
+            much distress at home and school.
+          </p>
+          <div className="flex flex-row flex-wrap gap-x-10 gap-y-5  mb-10 lg:(gap-x-14)">
+            <div>
+              <span className="text-sm opacity-80">Creator</span>
+              <h2 className="font-medium text-white">Dan Harmon</h2>
+            </div>
+            <div>
+              <span className="text-sm opacity-80">Creator</span>
+              <h2 className="font-medium text-white">Justin Roiland</h2>
+            </div>
+
+            <div className="flex flex-row gap-2 items-center">
+              <Image src="/star.svg" aria-hidden="true" alt="star" layout="fixed" width="24" height="24" />
+              <p className="text-xl font-semibold tracking-widest">9.2</p>
+            </div>
+          </div>
+          <a href="https://www.youtube.com/watch?v=hl1U0bxTHbY" className=" border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 p-3 px-5 rounded uppercase font-bold tracking-widest relative overflow-hidden" target="_blank" rel="noreferrer noopener">
+            watch trailer
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </div>
+    </>
   );
 }
