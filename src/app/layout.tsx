@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "../providers/providers";
+import { twJoin } from "tailwind-merge";
+import { Layout } from "@/components/layout";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,11 +26,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en"
+      className={twJoin(
+        'dark [color-scheme:dark]',
+        'text-[clamp(0.75rem,0.636rem+0.57vw,1rem)]',
+      )}
+    >
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={twJoin(
+          geistSans.variable,
+          'font-sans antialiased',
+        )}
       >
-         <Providers>{children}</Providers>
+
+        <Providers>
+          <Layout>
+            {children}
+          </Layout>
+        </Providers>
       </body>
     </html>
   );
