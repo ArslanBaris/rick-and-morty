@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+
 export default function Home() {
   return (
     <>
@@ -48,9 +50,14 @@ export default function Home() {
               <p className="text-xl font-semibold tracking-widest">9.2</p>
             </div>
           </div>
-          <a href="https://www.youtube.com/watch?v=hl1U0bxTHbY" className=" border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 p-3 px-5 rounded uppercase font-bold tracking-widest relative overflow-hidden" target="_blank" rel="noreferrer noopener">
-            watch trailer
-          </a>
+          <div className="flex gap-4 flex-wrap">
+            <a href="https://www.youtube.com/watch?v=hl1U0bxTHbY" className="border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 p-3 px-5 rounded uppercase font-bold tracking-widest relative overflow-hidden" target="_blank" rel="noreferrer noopener">
+              watch trailer
+            </a>
+            <Link href="/characters" className="border bg-green-600 hover:bg-green-700 text-white shadow-xs p-3 px-5 rounded uppercase font-bold tracking-widest relative overflow-hidden transition-colors">
+              View Characters
+            </Link>
+          </div>
         </div>
       </div>
     </>

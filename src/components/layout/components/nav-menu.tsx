@@ -10,7 +10,7 @@ function NavMenuItems() {
   const items = [
     { href: '/', title: 'Home' },
     { href: '/characters', title: 'Characters' },
-    { href: '/episodes', title: 'Episodes' },
+    // { href: '/episodes', title: 'Episodes' },
   ];
 
   return items.map((item) => {
