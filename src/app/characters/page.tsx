@@ -9,7 +9,7 @@ const CharactersPage = async () => {
 
   await queryClient.prefetchQuery({
     queryKey: charactersKeys.all,
-    queryFn: fetchCharacters,
+    queryFn: () => fetchCharacters(),
   });
 
   return (

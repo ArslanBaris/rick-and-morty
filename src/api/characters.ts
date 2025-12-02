@@ -3,8 +3,8 @@ import { graphqlClient } from '@/lib/graphql-client';
 import { CharactersResponse } from "@/types/CharacterTypes";
 
 const GET_CHARACTERS_QUERY = gql`
-  query GetCharacters {
-    characters {
+  query GetCharacters($page: Int!) {
+    characters(page: $page) {
       info {
         count
         pages
@@ -19,14 +19,20 @@ const GET_CHARACTERS_QUERY = gql`
         type
         gender
         image
+        location {
+          name
+        }
       }
     }
   }
 `;
 
-export async function fetchCharacters(): Promise<CharactersResponse> {
+export async function fetchCharacters(page: number = 1): Promise<CharactersResponse> {
   try {
-    const data = await graphqlClient.request<{ characters: CharactersResponse }>(GET_CHARACTERS_QUERY);
+    const data = await graphqlClient.request<{ characters: CharactersResponse }>(
+      GET_CHARACTERS_QUERY,
+      { page }
+    );
     return data.characters;
   } catch (error) {
     throw new Error('Failed to fetch characters');
@@ -37,7 +43,7 @@ export async function fetchCharacters(): Promise<CharactersResponse> {
 export const charactersKeys = {
   all: ['characters'] as const,
   lists: () => [...charactersKeys.all, 'list'] as const,
-  list: (filters: string) => [...charactersKeys.lists(), { filters }] as const,
+  list: (page: number) => [...charactersKeys.lists(), { page }] as const,
   details: () => [...charactersKeys.all, 'detail'] as const,
   detail: (id: number) => [...charactersKeys.details(), id] as const,
 };

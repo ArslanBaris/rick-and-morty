@@ -6,6 +6,9 @@ export interface Character {
   image: string;
   type: string;
   gender: string;
+  location: {
+    name: string;
+  };
 }
 
 export interface CharactersResponse {
