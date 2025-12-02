@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
 import Providers from "../providers/providers";
 import { twJoin } from "tailwind-merge";
 import { Layout } from "@/components/layout";
+// @ts-ignore: allow importing global CSS without type declarations
+import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
